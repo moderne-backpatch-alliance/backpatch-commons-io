@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.11.0.1-backpatch-00001
+baseline: v2.11.0+backpatch.baseline
+fixes:
+  - cve: CVE-2024-47554
+    upstream_fix_url: https://github.com/apache/commons-io/compare/72b1f88fb722def136ce87c9b2bfdd3c9126bb3d...06fde31494c279ad940149e1a3d4944040c73c0d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-47554
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-commons-io/compare/fe627f1~1...f8504c7
+    basis: adapted
+    artifacts:
+      - commons-io:commons-io
+    note: New in this release; ported onto 2.11.0; fixed at 2.11.0.1-backpatch-00001 (backpatch-commons-io@fe627f1..f8504c7).
+tests:
+  commit: f8504c724c07f1a2bb23d42344db58907ef52219
+  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: commons-io-2.11.0.1-backpatch-00001-tests.zip
+  report_sha256: 8540203bae184559914300c61c42c022ab29368680e2c80f97511cfda928fdcb
+  result: pass
+  note: 1858 tests at the patch commit, 6 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 2.11.0 jar names Build-Jdk-Spec 1.8).
