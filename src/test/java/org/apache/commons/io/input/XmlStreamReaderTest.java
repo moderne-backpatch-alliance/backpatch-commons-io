@@ -30,10 +30,12 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.URL;
 import java.net.URLConnection;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.text.MessageFormat;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import org.apache.commons.io.IOUtils;
@@ -117,6 +119,27 @@ public class XmlStreamReaderTest {
     @Test
     public void testRawNoBomUtf8() throws Exception {
         testRawNoBomValid("UTF-8");
+    }
+
+    private void parseCharset(final String hdr, final String enc) throws Exception {
+        try (final InputStream stream = new ByteArrayInputStream(hdr.getBytes(StandardCharsets.UTF_8))) {
+            try (final XmlStreamReader xml = new XmlStreamReader(stream)) {
+                final String getenc = xml.getEncoding();
+                assertEquals(enc.toUpperCase(Locale.ROOT), getenc, enc);
+            }
+        }
+    }
+
+    @Test
+    public void testIO_815() throws Exception {
+        final MessageFormat fmt = new MessageFormat("<?xml version=\"1.0\" encoding=''{0}''?>\n<root>text</root>");
+        for (final Map.Entry<String, Charset> entry : Charset.availableCharsets().entrySet()) {
+            final String csName = entry.getKey();
+            parseCharset(fmt.format(new Object[] { csName }), csName);
+            for (final String alias : entry.getValue().aliases()) {
+                parseCharset(fmt.format(new Object[] { alias }), alias);
+            }
+        }
     }
 
     @Test
