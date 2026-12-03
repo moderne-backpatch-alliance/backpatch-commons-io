@@ -116,7 +116,7 @@ public class XmlStreamReader extends Reader {
      * Pattern capturing the encoding of the "xml" processing instruction.
      */
     public static final Pattern ENCODING_PATTERN = Pattern.compile(
-            "<\\?xml.*encoding[\\s]*=[\\s]*((?:\".[^\"]*\")|(?:'.[^']*'))",
+            "^<\\?xml.*encoding[\\s]*=[\\s]*((?:\".[^\"]*\")|(?:'.[^']*'))",
             Pattern.MULTILINE);
 
     private static final String RAW_EX_1 =
